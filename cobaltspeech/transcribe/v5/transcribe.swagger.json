@@ -496,7 +496,7 @@
             "type": "object",
             "$ref": "#/definitions/v5Model"
           },
-          "description": "List of models available for use that match the request."
+          "description": "List of models available for use."
         }
       },
       "description": "The message returned to the client by the `ListModels` method."
