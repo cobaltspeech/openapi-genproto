@@ -6,7 +6,8 @@
   },
   "tags": [
     {
-      "name": "Cubic"
+      "name": "Cubic",
+      "description": "Service that implements the Cobalt Cubic Speech Recognition API"
     }
   ],
   "consumes": [

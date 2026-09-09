@@ -6,7 +6,8 @@
   },
   "tags": [
     {
-      "name": "PrivacyScreenService"
+      "name": "PrivacyScreenService",
+      "description": "Service that implements the Cobalt Privacy Screen API."
     }
   ],
   "consumes": [

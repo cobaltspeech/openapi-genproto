@@ -6,7 +6,8 @@
   },
   "tags": [
     {
-      "name": "TranscribeService"
+      "name": "TranscribeService",
+      "description": "Service that implements the Cobalt Transcribe Speech Recognition API."
     }
   ],
   "consumes": [
@@ -313,7 +314,7 @@
         "AUDIO_FORMAT_HEADERED_OGG_OPUS"
       ],
       "default": "AUDIO_FORMAT_HEADERED_UNSPECIFIED",
-      "title": "- AUDIO_FORMAT_HEADERED_UNSPECIFIED: AUDIO_FORMAT_HEADERED_UNSPECIFIED is the default value of this type.\n - AUDIO_FORMAT_HEADERED_WAV: WAV with RIFF headers\n - AUDIO_FORMAT_HEADERED_MP3: MP3 format with a valid frame header at the beginning of data\n - AUDIO_FORMAT_HEADERED_FLAC: FLAC format\n - AUDIO_FORMAT_HEADERED_OGG_OPUS: Opus format with OGG header"
+      "description": "- AUDIO_FORMAT_HEADERED_UNSPECIFIED: AUDIO_FORMAT_HEADERED_UNSPECIFIED is the default value of this type.\n - AUDIO_FORMAT_HEADERED_WAV: WAV with RIFF headers\n - AUDIO_FORMAT_HEADERED_MP3: MP3 format with a valid frame header at the beginning of data\n - AUDIO_FORMAT_HEADERED_FLAC: FLAC format\n - AUDIO_FORMAT_HEADERED_OGG_OPUS: Opus format with OGG header"
     },
     "v5AudioFormatRAW": {
       "type": "object",

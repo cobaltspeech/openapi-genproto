@@ -6,7 +6,8 @@
   },
   "tags": [
     {
-      "name": "InteractService"
+      "name": "InteractService",
+      "description": "Service that implements the Cobalt Interact Voice User Interface API."
     }
   ],
   "consumes": [

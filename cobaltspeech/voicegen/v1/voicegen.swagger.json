@@ -6,7 +6,8 @@
   },
   "tags": [
     {
-      "name": "VoiceGenService"
+      "name": "VoiceGenService",
+      "description": "Service that implements the Cobalt VoiceGen API."
     }
   ],
   "consumes": [

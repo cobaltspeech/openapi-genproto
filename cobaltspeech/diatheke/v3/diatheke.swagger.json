@@ -6,7 +6,8 @@
   },
   "tags": [
     {
-      "name": "DiathekeService"
+      "name": "DiathekeService",
+      "description": "Service that implements the Cobalt Diatheke Dialog Management API."
     }
   ],
   "consumes": [

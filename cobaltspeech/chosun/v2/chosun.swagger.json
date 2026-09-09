@@ -6,7 +6,8 @@
   },
   "tags": [
     {
-      "name": "ChosunService"
+      "name": "ChosunService",
+      "description": "Service that implements the Cobalt Natural Language Understanding API."
     }
   ],
   "consumes": [
