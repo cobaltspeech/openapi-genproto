@@ -164,7 +164,7 @@
     },
     "/api/interact/v3/stream-asr-with-partials": {
       "get": {
-        "summary": "Performs bidirectional streaming speech recognition. Receive results while\nsending audio. Each result will either be a partial ASR result, or a final\nresult. Partial results will be sent as soon as they are ready, and all\nresults will be sent, regardless of any wakeword configuration in the\nsession. A final result will be sent exactly once, and the stream will be\nclosed then. If a session has a wakeword enabled, the final result will\nonly be emitted if the required wakeword is present. The ASRResult in the\nfinal message maybe used in the UpdateSession method for further dialog\nprocessing.",
+        "summary": "Performs bidirectional streaming speech recognition. Receive results while\nsending audio. Each result will either be a partial ASR result, or a final\nresult. Partial results will be sent as soon as they are ready. A final\nresult will be sent exactly once, and the stream will be closed then. If a\nsession requires a wakeword, see `WakewordResult` for which results are\nsent. The ASRResult in the final message maybe used in the UpdateSession\nmethod for further dialog processing.",
         "operationId": "InteractService_StreamASRWithPartials",
         "responses": {
           "200": {
@@ -1101,7 +1101,7 @@
         },
         "wakewordResult": {
           "$ref": "#/definitions/v3WakewordResult",
-          "description": "Result of a detected wakeword. This field is only available if alert\nwords are configured on the server, and if the current context requires\nthe presence of a wakeword. If this field is available, it is sent before\nthe final `asr_result` is sent."
+          "description": "Result about a wakeword candidate: the accepted wakeword or, when the\nserver reports near misses, a near miss. This field is only available if\nwakewords are configured on the server, and if the current context\nrequires the presence of a wakeword. Every `WakewordResult` is sent\nbefore the final `asr_result`. See `WakewordResult` for how many are sent\nand in what order."
         }
       },
       "description": "The top-level messages sent by the server for the `StreamASRWithPartials`\nmethod. This streaming call will return multiple\n`StreamASRWithPartialsResponse` messages. The messages are multiple messages\ncontain partial recognition result from ASR engine and one last message\ncontain an `ASRResult` that be use to update Cobalt Interact session."
@@ -1244,7 +1244,7 @@
         "timestampMs": {
           "type": "string",
           "format": "uint64",
-          "description": "The end-timestamp of the detected wakeword in milliseconds."
+          "description": "Where the candidate is in the stream's audio, in milliseconds from its\nstart. With a wakeword service available, this is the end of the\nwakeword. With no wakeword service available, it is the start of the\nutterance that contains the wakeword."
         },
         "confidence": {
           "type": "number",
@@ -1253,14 +1253,14 @@
         },
         "isAccepted": {
           "type": "boolean",
-          "description": "True if the wakeword was accepted."
+          "description": "True if the server accepted the wakeword. False means this result is a\nnear miss."
         },
         "metadata": {
           "type": "string",
-          "description": "Metadata associated with this wakeword result, in JSON format. The contents\nare opaque to the API and may include system-specific information such as the\nlocation of stored audio."
+          "description": "Metadata associated with this wakeword result, in JSON format. The contents\nare opaque to the API and may include system-specific information such as the\nlocation of stored audio. If the metadata names a stored file, the file\nmay not exist yet when this result is received."
         }
       },
-      "description": "The result from the ASR stream, sent when a wakeword has been detected in the\nstream."
+      "description": "Information about a wakeword candidate: either the accepted wakeword or a\nnear miss.\n\nA `WakewordResult` does not by itself mean the wakeword was accepted; check\n`is_accepted`. A near miss is a candidate whose confidence is above the\nserver's logging threshold but below its acceptance threshold. Both\nthresholds are server configuration and are not sent to the client. The\nserver does not treat a near miss as a wake; a client may still act on one,\nfor example by asking \"did you say...?\".\n\nWith a wakeword service available, the server accepts at most one wakeword\nper stream. If it accepts one, no `partial_result` message is sent before\nthe accepted `WakewordResult`.\n\nWith no wakeword service available, the server looks for the wakeword at\nthe start of each final transcript. When it finds one, it sends an accepted\nresult and removes the wakeword from that transcript. If nothing is left, no\nfinal `asr_result` is sent and the stream continues. So a stream can carry\nmore than one accepted result. `partial_result` messages can come before an\naccepted result.\n\nThe server reports near misses only when it is configured to. Reporting is\noff by default and needs a wakeword service. Each near miss is sent as soon\nas it is detected and before any accepted `WakewordResult`."
     },
     "v5ConfusionNetworkArc": {
       "type": "object",
