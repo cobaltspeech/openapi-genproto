@@ -900,7 +900,7 @@
         },
         "wakeword": {
           "type": "string",
-          "description": "Specifies a custom wakeword to use for this session. The\nwakeword must be enabled in the Cobalt Interact model for this\nto have any effect. It will override the default wakeword\nspecified in the model."
+          "description": "Specifies a custom wakeword to use for this session. The\nwakeword must be enabled in the Cobalt Interact model for this\nto have any effect. It will override the default wakeword\nspecified in the model. Multiple wakewords can be given,\nseparated by commas (for example, \"OK_DAVINCI,HEY_DAVINCI\")."
         },
         "metadata": {
           "$ref": "#/definitions/v3SessionMetadata",
@@ -1258,6 +1258,10 @@
         "metadata": {
           "type": "string",
           "description": "Metadata associated with this wakeword result, in JSON format. The contents\nare opaque to the API and may include system-specific information such as the\nlocation of stored audio. If the metadata names a stored file, the file\nmay not exist yet when this result is received."
+        },
+        "wakeword": {
+          "type": "string",
+          "description": "The wakeword that was identified (for example, \"OK_DAVINCI\" or\n\"HEY_DAVINCI\"), from the list of wakewords set in\n`CreateSessionRequest.wakeword`, or the default wakewords if that is empty.\nWith a wakeword service available, this is the wakeword that triggered the\nresult. With no wakeword service available, this is the first wakeword in\nthe list that matches the start of the transcript. For a near miss, this is\nthe wakeword the candidate matched. Empty if the server cannot tell which\nwakeword was detected. Use `is_accepted` to check whether the wakeword was\naccepted."
         }
       },
       "description": "Information about a wakeword candidate: either the accepted wakeword or a\nnear miss.\n\nA `WakewordResult` does not by itself mean the wakeword was accepted; check\n`is_accepted`. A near miss is a candidate whose confidence is above the\nserver's logging threshold but below its acceptance threshold. Both\nthresholds are server configuration and are not sent to the client. The\nserver does not treat a near miss as a wake; a client may still act on one,\nfor example by asking \"did you say...?\".\n\nWith a wakeword service available, the server accepts at most one wakeword\nper stream. If it accepts one, no `partial_result` message is sent before\nthe accepted `WakewordResult`.\n\nWith no wakeword service available, the server looks for the wakeword at\nthe start of each final transcript. When it finds one, it sends an accepted\nresult and removes the wakeword from that transcript. If nothing is left, no\nfinal `asr_result` is sent and the stream continues. So a stream can carry\nmore than one accepted result. `partial_result` messages can come before an\naccepted result.\n\nThe server reports near misses only when it is configured to. Reporting is\noff by default and needs a wakeword service. Each near miss is sent as soon\nas it is detected and before any accepted `WakewordResult`."

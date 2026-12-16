@@ -658,7 +658,7 @@
         },
         "wakeword": {
           "type": "string",
-          "description": "Specifies a custom wakeword to use for this session. The\nwakeword must be enabled in the Diatheke model for this\nto have any effect. It will override the default wakeword\nspecified in the model."
+          "description": "Specifies a custom wakeword to use for this session. The\nwakeword must be enabled in the Diatheke model for this\nto have any effect. It will override the default wakeword\nspecified in the model. Multiple wakewords can be given,\nseparated by commas (for example, \"OK_DAVINCI,HEY_DAVINCI\")."
         },
         "metadata": {
           "$ref": "#/definitions/v3SessionMetadata",
