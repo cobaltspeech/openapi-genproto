@@ -1376,6 +1376,10 @@
         "cubicResult": {
           "$ref": "#/definitions/v5RecognitionResult",
           "description": "Cubic recognition result."
+        },
+        "metadata": {
+          "type": "string",
+          "description": "Metadata associated with this ASR result, in JSON format. The contents\nare opaque to the API and may include system-specific information such as\nthe session ID and the location of stored audio. If the metadata names a\nstored file, the file may still be incomplete when this result is\nreceived. It is complete once the stream has ended. The audio location is\nleft out if no audio is stored. This field is output only: the server\nignores it when an ASRResult is sent as input."
         }
       },
       "description": "The result from the ASR stream, sent after the ASR engine\nhas endpointed or the stream was closed by the client."
